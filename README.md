@@ -12,21 +12,21 @@
 
 ## 版本下载说明（Releases）
 
-本仓库 [Releases 页面](https://github.com/DLAlone/Madrid2flip-ruyi/releases) 提供针对 **MIX Flip 1 (`ruyi`)** 的两个适配安装包：
+请根据你手机当前的系统版本，前往 [Releases 页面](https://github.com/DLAlone/Madrid2flip-ruyi/releases) 选择对应的安装包下载：
 
-| 安装包 | 适用系统 | 说明 |
+| 安装包文件名 | 适用系统 | 说明 |
 | :--- | :--- | :--- |
-| **`io.github.aragamiz.madrid2flip_v2.0.5-ruyi.apk`**（推荐） | **HyperOS 4**（同时向下自动兼容 HyperOS 3） | 针对 OS4 全面适配，并包含**外屏启停逻辑与高清壁纸深度优化** |
-| **`io.github.aragamiz.madrid2flip_v2.0.4-ruyi.apk`** | **HyperOS 3** | HyperOS 3 独立适配存档版本 |
+| **`Madrid2flip_MIXFlip1_HyperOS4_v2.0.5.apk`** | **HyperOS 4**（实测通过） | 针对 MIX Flip 1 HyperOS 4 适配，并包含**外屏启停逻辑与高清壁纸深度优化** |
+| **`Madrid2flip_MIXFlip1_HyperOS3_v2.0.4.apk`** | **HyperOS 3**（实测通过） | 针对 MIX Flip 1 HyperOS 3 适配，含高清壁纸与亮度/引导修复 |
 
 ## 针对 MIX Flip 1 (`ruyi`) 的额外适配与外屏逻辑优化
 
-除了完整移植与兼容原版特性外，本适配版还针对 MIX Flip 1 的日常使用与外屏交互逻辑做了以下专项优化：
+除了完整移植原版特性外，本适配版还针对 MIX Flip 1 的日常使用与外屏交互逻辑做了以下专项优化：
 
-- **HyperOS 3 & HyperOS 4 双系统兼容适配**：运行时按方法签名与返回类型自动区分 HyperOS 3 与 HyperOS 4 的混淆方法入口（覆盖 `SecurityCore` 背部轻拍快捷手势、`ThemeManager` 设备识别与 `RearScreenUtil` 尺寸参数、`BrightnessController` 外屏亮度控制），避免系统跨大版本升级后闪退或失效；
-- **外屏启停状态机重构（`L1 > L2 > L3 > L4` 四层优先级上移至 `system_server`）**：
+- **HyperOS 3 与 HyperOS 4 分版本适配**：针对 MIX Flip 1 在 HyperOS 3 与 HyperOS 4 上不同的系统混淆入口（覆盖 `SecurityCore` 背部轻拍快捷手势、`ThemeManager` 设备识别与 `RearScreenUtil` 尺寸参数、`BrightnessController` 外屏亮度控制）分别完成适配并实测通过；
+- **外屏启停状态机重构（`L1 > L2 > L3 > L4` 四层优先级上移至 `system_server`，HyperOS 4 版）**：
   - 严格记住用户手动开关意图（`L2`），如果用户通过双击指纹键彻底关闭了背屏，后续合盖/展开/半折切换绝不会乱弹重开；
-  - 将后置接近传感器（`33171124` / `33171123`）托管至系统层，实现真正的「平放桌面自动暂息、拿离桌面自动恢复」，且不破坏用户手动开关意图；
+  - 将后置接近传感器（`33171124` / `33171123`）托管至系统层，实现「平放桌面自动暂息、拿离桌面自动恢复」，且不破坏用户手动开关意图；
 - **解除主题商店背屏壁纸三道高清降采样压缩**：拦截并跳过 `BitmapUtil`、`GlideImageDecoder` 与 `AlbumPickerHelper` 对竖屏壁纸的强行缩放（原逻辑会把壁纸压到 `~589×1047` 导致在外屏放大发糊），保留高清原图清晰度；
 - **外屏体验细节修复**：直读 `displayId=1` 亮度信息与浮点曲线调光（修复亮度滑块跳回 50% 问题），并永久跳过官方背屏新手引导，避免在小折叠屏上反复弹出教程或最后一步黑屏卡死。
 
@@ -48,7 +48,7 @@
 ## 安装与使用步骤
 
 1. 先在 **KernelSU / SukiSU / Magisk** 中安装并启用 **Magic Mount RS** 与 **Zygisk Next**，确认生效后前往 [@Aragamiz/Madrid2flip Releases](https://github.com/Aragamiz/Madrid2flip/releases) 下载并刷入 `madrid_subscreen_port_v1.0.0.zip`，重启手机；
-2. 在本仓库 [Releases 页面](https://github.com/DLAlone/Madrid2flip-ruyi/releases) 下载对应系统的适配安装包（HyperOS 4 推荐 `v2.0.5-ruyi`，HyperOS 3 可用 `v2.0.4-ruyi` 或 `v2.0.5-ruyi`）并安装；
+2. 在本仓库 [Releases 页面](https://github.com/DLAlone/Madrid2flip-ruyi/releases) 根据当前系统下载对应安装包（**HyperOS 4** 下载 `Madrid2flip_MIXFlip1_HyperOS4_v2.0.5.apk`，**HyperOS 3** 下载 `Madrid2flip_MIXFlip1_HyperOS3_v2.0.4.apk`）并安装；
 3. 在 **LSPosed** 中启用本模块，并**务必勾选下方全部 7 个推荐作用域（尤其是 `com.xiaomi.subscreencenter`）**；
 4. 在 **KernelSU / SukiSU** 超级用户列表中授予模块 Root 权限，重启一次手机使 `system_server` Hook 生效；
 5. 打开模块 App，通过「背屏引擎开关」「背屏显示开关」即可随时启停；在「系统设置 → 个性背屏」即可自定义半屏/全屏相册轮播、签名、萌宠与 AI 应用卡。
