@@ -16,7 +16,7 @@
 
 | 安装包文件名 | 适用系统 | 说明 |
 | :--- | :--- | :--- |
-| **`Madrid2flip_MIXFlip1_HyperOS4_v2.0.5.apk`** | **HyperOS 4**（实测通过） | 针对 MIX Flip 1 HyperOS 4 适配，并包含**外屏启停逻辑与高清壁纸深度优化** |
+| **`Madrid2flip_MIXFlip1_HyperOS4_v2.0.5.apk`** | **HyperOS 4**（实测通过） | 针对 MIX Flip 1 HyperOS 4 适配并含**外屏启停逻辑与高清壁纸优化**；代码内置 OS3 分支**理论上兼容 HyperOS 3（未回退实测）** |
 | **`Madrid2flip_MIXFlip1_HyperOS3_v2.0.4.apk`** | **HyperOS 3**（实测通过） | 针对 MIX Flip 1 HyperOS 3 适配，含高清壁纸与亮度/引导修复 |
 
 ## 针对 MIX Flip 1 (`ruyi`) 的额外适配与外屏逻辑优化
