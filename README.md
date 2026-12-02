@@ -1,4 +1,4 @@
-# Madrid2flip-ruyi（小米 18 背屏移植 — MIX Flip 1 适配版）
+# Madrid2flip-MIXFlip1（小米 18 背屏移植 — MIX Flip 1 适配版）
 
 面向 **Xiaomi MIX Flip 1 (`ruyi`, HyperOS 3 / HyperOS 4)** 的独立 Xposed 适配发布仓库，基于 [@Aragamiz](https://github.com/Aragamiz) 开源的 **[Aragamiz/Madrid2flip](https://github.com/Aragamiz/Madrid2flip)**，将小米 18 (`madrid`) 背屏中心（`com.xiaomi.subscreencenter`）移植到 MIX Flip 1 外屏运行。
 
@@ -12,7 +12,7 @@
 
 ## 版本下载说明（Releases）
 
-请根据你手机当前的系统版本，前往 [Releases 页面](https://github.com/DLAlone/Madrid2flip-ruyi/releases) 选择对应的安装包下载：
+请根据你手机当前的系统版本，前往 [Releases 页面](https://github.com/DLAlone/Madrid2flip-MIXFlip1/releases) 选择对应的安装包下载：
 
 | 安装包文件名 | 适用系统 | 说明 |
 | :--- | :--- | :--- |
@@ -48,7 +48,7 @@
 ## 安装与使用步骤
 
 1. 先在 **KernelSU / SukiSU / Magisk** 中安装并启用 **Magic Mount RS** 与 **Zygisk Next**，确认生效后前往 [@Aragamiz/Madrid2flip Releases](https://github.com/Aragamiz/Madrid2flip/releases) 下载并刷入 `madrid_subscreen_port_v1.0.0.zip`，重启手机；
-2. 在本仓库 [Releases 页面](https://github.com/DLAlone/Madrid2flip-ruyi/releases) 根据当前系统下载对应安装包（**HyperOS 4** 下载 `Madrid2flip_MIXFlip1_HyperOS4_v2.0.5.apk`，**HyperOS 3** 下载 `Madrid2flip_MIXFlip1_HyperOS3_v2.0.4.apk`）并安装；
+2. 在本仓库 [Releases 页面](https://github.com/DLAlone/Madrid2flip-MIXFlip1/releases) 根据当前系统下载对应安装包（**HyperOS 4** 下载 `Madrid2flip_MIXFlip1_HyperOS4_v2.0.5.apk`，**HyperOS 3** 下载 `Madrid2flip_MIXFlip1_HyperOS3_v2.0.4.apk`）并安装；
 3. 在 **LSPosed** 中启用本模块，并**务必勾选下方全部 7 个推荐作用域（尤其是 `com.xiaomi.subscreencenter`）**；
 4. 在 **KernelSU / SukiSU** 超级用户列表中授予模块 Root 权限，重启一次手机使 `system_server` Hook 生效；
 5. 打开模块 App，通过「背屏引擎开关」「背屏显示开关」即可随时启停；在「系统设置 → 个性背屏」即可自定义半屏/全屏相册轮播、签名、萌宠与 AI 应用卡。
